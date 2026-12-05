@@ -1,22 +1,22 @@
 // ============================================================================
-// COMPLETE SSLC ENGLISH MASTER CONFIG + QUESTION BANK v5 (config.js)
+// FINAL DEDUPLICATED SSLC ENGLISH MASTER CONFIG & QUESTION BANK (config.js)
 // ENGLISH TEACHERS HUB THENI
 // BY T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR
-// Total Questions: 508 (Part I: 266 | Part II, Poetry Devices & Writing/Comp: 242)
+// Total Questions: 496 (Part I: 266 | Unique Part II & Poetry Devices: 230)
 // ============================================================================
 
 window.QUIZ_CONFIG = {
   portalTitle: "ENGLISH TEACHERS HUB THENI",
-  portalSubtitle: "SSLC ENGLISH 19 QUESTION PAPERS — COMPLETE INTERACTIVE QUIZ",
+  portalSubtitle: "SSLC ENGLISH 19 QUESTION PAPERS — POETRY, GRAMMAR & VOCABULARY QUIZ",
   authorCredit: "T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR",
   speechRate: 0.8,
   speechLang: "en-IN",
   strictCompletion: true,
   googleScriptUrl: "",
   categories: [
-    { id: "ALL", label: "All 19 Papers Combined (508 Questions)" },
+    { id: "ALL", label: "All 19 Papers Combined (496 Unique Questions)" },
     { id: "PART1", label: "All Part I: One-Mark Questions (266 Questions)" },
-    { id: "PART2", label: "All Part II, Poetic Devices & Writing/Comp (242 Questions)" },
+    { id: "PART2", label: "All Part II & Poetic Devices (230 Unique Questions)" },
     { id: "PTA-1", label: "Set 01: PTA Question Paper - 1" },
     { id: "PTA-2", label: "Set 02: PTA Question Paper - 2" },
     { id: "PTA-3", label: "Set 03: PTA Question Paper - 3" },
@@ -8967,221 +8967,5 @@ window.QUESTION_BANK = [
     "explanation": "Subject ('The train') + Verb ('halts') + Prepositional Phrase ('at every junction').",
     "tamilMeaning": "ரயில் ஒவ்வொரு சந்திப்பிலும் நிற்கிறது.",
     "hint": "Start with 'The train halts...'."
-  },
-  {
-    "category": "PART2",
-    "paper": "PTA-1",
-    "topic": "ROADMAP_2M",
-    "section": "Road Map Directions (2 Marks) - To the Park",
-    "question": "A stranger at <span class='kw-blue'>Start</span> wants to reach the <span class='kw-blue'>Park</span> along Mahatma Gandhi Salai / Kamaraj Salai. Which 3-step instruction sequence is clearest and most accurate?",
-    "plainText": "Guide a stranger from Start to the Park along Mahatma Gandhi Salai and Kamaraj Salai.",
-    "options": [
-      "1. Go straight along Mahatma Gandhi Salai. 2. Turn right into Kamaraj Salai. 3. Walk past the turn and the park is on your left/right.",
-      "1. Turn around and go back to the bus stand. 2. Jump over the compound wall. 3. The park is inside the school.",
-      "1. Walk backward along Kamaraj Salai. 2. Turn left into the library. 3. Exit through the back gate.",
-      "1. Cross the railway track twice. 2. Turn left into the hospital. 3. The park is behind the station."
-    ],
-    "answer": 0,
-    "explanation": "Road map directions use clear imperative verbs ('Go straight...', 'Turn right/left...', 'Walk past...') and end with a landmark/side cue.",
-    "tamilMeaning": "வழித்தடம் காட்டுதல் (Road Map Directions)",
-    "hint": "Use imperative verbs: Go straight, Turn right/left, Walk along/past, and mention which side the destination is on."
-  },
-  {
-    "category": "PART2",
-    "paper": "MAR-2026",
-    "topic": "ROADMAP_2M",
-    "section": "Road Map Directions (2 Marks) - Bus Stop to Hospital",
-    "question": "You are at the <span class='kw-blue'>Bus Stop</span>. An old woman asks for directions to the <span class='kw-blue'>Hospital</span> along Gandhi Road and Park Road. Choose the best 3 instructions:",
-    "plainText": "Guide an old woman from the Bus Stop to the Hospital along Gandhi Road and Park Road.",
-    "options": [
-      "1. Go straight along Gandhi Road past the fire station. 2. Turn left into Park Road. 3. The hospital is on your left/right.",
-      "1. Walk into the theatre and exit from the roof. 2. Turn right at the river. 3. You will reach the bus stop.",
-      "1. Go back to the starting point. 2. Do not turn anywhere. 3. The hospital is inside the bank.",
-      "1. Turn right into the school. 2. Cross the bridge three times. 3. Ask the guard."
-    ],
-    "answer": 0,
-    "explanation": "Give polite, simple 2–3 short imperative steps with clear street names and turns so an elderly person can follow easily.",
-    "tamilMeaning": "மருத்துவமனைக்கான வழித்தடம்",
-    "hint": "Keep sentences short, polite, and sequential: Go straight -> Turn left/right -> Spot the hospital."
-  },
-  {
-    "category": "PART2",
-    "paper": "PTA-1",
-    "topic": "ADVERTISEMENT_5M",
-    "section": "Advertisement Writing (5 Marks) - Essential Elements",
-    "question": "Hints: <em>“Tasty and hygienic - homemade taste - 200 varieties to select - purely vegetarian - Mani Vilas - V.E. Road - Tuticorin.”</em><br>Which essential element is <span class='kw-red'>most important</span> to place prominently at the top/centre of this advertisement?",
-    "plainText": "Which essential element should be placed prominently in an advertisement for Mani Vilas, V.E. Road, Tuticorin?",
-    "options": [
-      "A catchy brand heading ('MANI VILAS - PURE VEG') with an attractive border/box and key highlights + address",
-      "A long 200-word essay about the history of Tuticorin",
-      "Only the pin code without the shop name",
-      "Handwritten complaint notes"
-    ],
-    "answer": 0,
-    "explanation": "In SSLC 5-mark advertisements, marks are awarded for a catchy heading, key product/service features, address/contact details, visuals/slogans, and a neat border.",
-    "tamilMeaning": "விளம்பரத் தயாரிப்பு (Advertisement Writing)",
-    "hint": "Good advertisements combine a catchy title, key benefits (200 pure-veg varieties, homemade & hygienic), location, and a box border."
-  },
-  {
-    "category": "PART2",
-    "paper": "PTA-4",
-    "topic": "ADVERTISEMENT_5M",
-    "section": "Advertisement Writing (5 Marks) - Promotional Hook",
-    "question": "Hints: <em>“Mobile World - Smart phones - Accessories - Recharges - Free scratch card on every purchase of mobile - Flower Bazaar, Ulundurpet.”</em><br>Which hook best captures customers' attention?",
-    "plainText": "Which promotional hook best fits a mobile store advertisement offering a free scratch card on every mobile purchase?",
-    "options": [
-      "“Mega Mobile Offer! Grab Smart Phones & Accessories + FREE Scratch Card on Every Purchase!”",
-      "“We close early and have no offers today.”",
-      "“Mobiles are only for reading books.”",
-      "“No address provided.”"
-    ],
-    "answer": 0,
-    "explanation": "Highlighting 'FREE Scratch Card on Every Purchase' along with Smart Phones, Accessories, and Recharges creates strong customer appeal.",
-    "tamilMeaning": "கவர்ச்சியான விளம்பர வாசகம்",
-    "hint": "Highlight the special offer ('Free scratch card on every purchase') and store location."
-  },
-  {
-    "category": "PART2",
-    "paper": "PTA-1",
-    "topic": "REPORT_NOTICE_5M",
-    "section": "Notice Writing (5 Marks) - Science Club Inauguration",
-    "question": "You are Kiran/Keerthi, School Pupil Leader of GHSS, Karur, inviting students to the <span class='kw-blue'>Science Club Inauguration</span> on the 22nd of this month. Which detail is <span class='kw-red'>mandatory</span> in a school notice?",
-    "plainText": "Which details are mandatory in a school notice for the Science Club Inauguration?",
-    "options": [
-      "School name, word 'NOTICE', date of notice, event name, date/time/venue, and signature/designation of the issuer",
-      "Personal family stories and movie reviews",
-      "Price list of groceries",
-      "Only a greeting 'Dear Friend' without date or venue"
-    ],
-    "answer": 0,
-    "explanation": "A standard 5-mark notice includes the institution name, 'NOTICE', drafting date, clear event details (date, time, venue), and the Pupil Leader's sign-off.",
-    "tamilMeaning": "அறிவிப்பு எழுதுதல் (Notice Writing)",
-    "hint": "Check the 5 Ws: What event, Who is invited, When (date & time), Where (venue), and Who signed it."
-  },
-  {
-    "category": "PART2",
-    "paper": "PTA-4",
-    "topic": "REPORT_NOTICE_5M",
-    "section": "Report Writing (5 Marks) - National Science Day",
-    "question": "When writing a report on the observance of <span class='kw-blue'>“National Science Day”</span> at your school as Science Forum Coordinator, which tense and structure should you use?",
-    "plainText": "Which tense and structure should be used in a report on National Science Day?",
-    "options": [
-      "Catchy title, reporter/coordinator line, and past-tense paragraphs describing what happened, chief guest/events, and conclusion",
-      "Future-tense predictions only",
-      "A shopping list of chemicals",
-      "Rhyming couplets only"
-    ],
-    "answer": 0,
-    "explanation": "Reports describe completed events in clear past tense with a suitable heading, date/venue details, key activities, and concluding summary.",
-    "tamilMeaning": "அறிக்கை எழுதுதல் (Report Writing)",
-    "hint": "An event report recounts past events factually using past tense and clear sections."
-  },
-  {
-    "category": "PART2",
-    "paper": "PTA-1",
-    "topic": "NOTES_SUMMARY_5M",
-    "section": "Note-Making & Summary (5 Marks) - Forests & Deforestation",
-    "question": "In a passage about <span class='kw-blue'>Forests, Biodiversity, and Deforestation</span>, which practice is best when preparing <strong>Notes</strong>?",
-    "plainText": "Which practice is best when preparing notes from a passage on forests and deforestation?",
-    "options": [
-      "Use a clear Title, concise headings/sub-headings, key phrases, and standard abbreviations instead of copying long sentences word-for-word",
-      "Copy the entire paragraph word-for-word without any title",
-      "Write unrelated stories about cars",
-      "Include only the last two words of the passage"
-    ],
-    "answer": 0,
-    "explanation": "Effective note-making uses a suitable title, organized headings/bullet points or abbreviations, and concise phrases capturing main ideas.",
-    "tamilMeaning": "குறிப்பெடுத்தல் மற்றும் சுருக்கம் (Note-Making & Summary)",
-    "hint": "Notes should be brief, structured under headings, and avoid full-sentence copying."
-  },
-  {
-    "category": "PART2",
-    "paper": "MAY-2022",
-    "topic": "NOTES_SUMMARY_5M",
-    "section": "Summary Writing (5 Marks) - Rough & Fair Copy",
-    "question": "When writing a <strong>Summary</strong> in SSLC English (Q.43), what is the recommended length compared to the original passage?",
-    "plainText": "What is the recommended length of a summary compared to the original passage?",
-    "options": [
-      "About one-third (1/3) of the length of the original passage, with a suitable Title",
-      "Twice as long as the original passage",
-      "Exactly equal to the original passage word-for-word",
-      "A single word"
-    ],
-    "answer": 0,
-    "explanation": "A summary condenses the main points into a concise paragraph roughly one-third the length of the passage, accompanied by a suitable title.",
-    "tamilMeaning": "சுருக்க வரைவு (Summary Writing)",
-    "hint": "Aim for ~1/3 of the passage length in your own words with a clear title."
-  },
-  {
-    "category": "PART2",
-    "paper": "PTA-1",
-    "topic": "COMPREHENSION_8M",
-    "section": "Reading Comprehension (8 Marks) - Junk Food Passage",
-    "question": "Passage (Junk Food): <em>“Most of junk foods contain high level of saturated fats, sugar, salt and bad cholesterol, which are toxin to the health. They become lack of dietary fibers so easily get involve in causing constipation...”</em> — Why can junk food cause constipation?",
-    "plainText": "According to the passage on junk food, why can junk food easily cause constipation?",
-    "options": [
-      "Because junk foods lack dietary fibres",
-      "Because junk foods contain too much water",
-      "Because people eat them only in the morning",
-      "Because they are made at home"
-    ],
-    "answer": 0,
-    "explanation": "The passage states that junk foods lack dietary fibres, which makes them prone to causing constipation and digestive disorders.",
-    "tamilMeaning": "நார்ச்சத்து (Dietary fibres) குறைபாடு",
-    "hint": "Look for the sentence mentioning 'lack of dietary fibers' and 'constipation'."
-  },
-  {
-    "category": "PART2",
-    "paper": "PTA-2",
-    "topic": "COMPREHENSION_8M",
-    "section": "Reading Comprehension (8 Marks) - Chennai / Madras Passage",
-    "question": "Passage (Chennai): <em>“Armenian and Portuguese traders were living in the Santhome area... before the arrival of the British in 1639... The government of Tamil Nadu officially changed the name of the city of Chennai in 1996.”</em> — In which year was 'Madras' officially renamed 'Chennai'?",
-    "plainText": "In which year did the government of Tamil Nadu officially change the name of the city to Chennai?",
-    "options": [
-      "1996",
-      "1639",
-      "1801",
-      "1652"
-    ],
-    "answer": 0,
-    "explanation": "The passage states that the Government of Tamil Nadu officially changed the city's name to Chennai in 1996.",
-    "tamilMeaning": "1996-ஆம் ஆண்டு",
-    "hint": "Check the final sentence of the passage for the name-change year."
-  },
-  {
-    "category": "PART2",
-    "paper": "PTA-3",
-    "topic": "COMPREHENSION_8M",
-    "section": "Reading Comprehension (8 Marks) - Amazon Rainforest Passage",
-    "question": "Passage (Amazon Rainforest): <em>“The most famous one is Canopy. Canopy the tallest tree in the world. It is about 61 meters. It helps to protect the harsh sunlight.”</em> — How does the canopy help in the rainforest?",
-    "plainText": "How does the canopy help in the Amazon rainforest according to the passage?",
-    "options": [
-      "It helps protect against harsh sunlight (around 61 meters tall)",
-      "It turns the rainforest into a desert",
-      "It prevents all rainfall",
-      "It only grows in Antarctica"
-    ],
-    "answer": 0,
-    "explanation": "The passage notes that the canopy is about 61 meters tall and helps protect against harsh sunlight.",
-    "tamilMeaning": "கடுமையான சூரிய ஒளியிலிருந்து பாதுகாக்கிறது",
-    "hint": "Look at the lines describing 'Canopy' and 'harsh sunlight'."
-  },
-  {
-    "category": "PART2",
-    "paper": "AUG-2022",
-    "topic": "COMPREHENSION_8M",
-    "section": "Reading Comprehension (8 Marks) - Olympics & Paralympics Passage",
-    "question": "Passage (Olympics & Paralympics): In the 1940s at Stoke Mandeville Hospital in England, how did <span class='kw-blue'>Sir Ludwig Guttmann</span> help disabled World War II soldiers?",
-    "plainText": "How did Sir Ludwig Guttmann help disabled soldiers in the 1940s according to the passage?",
-    "options": [
-      "He wanted disabled soldiers to get better by doing sports, which helped start the Paralympics",
-      "He stopped all sports permanently",
-      "He moved the hospital to China",
-      "He built a gold coin museum"
-    ],
-    "answer": 0,
-    "explanation": "Sir Ludwig Guttmann wanted disabled soldiers from World War II to recover and get better through sports.",
-    "tamilMeaning": "விளையாட்டு மூலம் வீரர்கள் குணமடைய உதவினார்",
-    "hint": "Read the last two sentences about Stoke Mandeville Hospital and Sir Ludwig Guttmann."
   }
 ];
