@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENGLISH TEACHERS HUB THENI - SSLC English Gamified Quiz</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --indigo: #4338ca;
+      --secondary: #0d9488;
+      --accent: #d97706;
+      --purple: #7c3aed;
+      --pink: #db2777;
+      --bg: #eef2ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, #eef2ff 0%, #f0fdfa 50%, #fefce8 100%);
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 50px;
+    }
+
+    /* Confetti Overlay Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #4338ca 50%, #0f766e 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 22px 15px;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.22);
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.7px;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    header h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fde047;
+      margin-bottom: 8px;
+    }
+
+    .credit-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 22px auto;
+      padding: 0 15px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      border: 1.5px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .section-heading {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--indigo);
+      margin-bottom: 6px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 620px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.14);
+    }
+
+    .options-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .options-bar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* Colorful Topic Chips */
+    .topic-chips-wrap {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px dashed #cbd5e1;
+    }
+
+    .topic-chips-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--purple);
+      margin-bottom: 9px;
+      display: block;
+    }
+
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      background: linear-gradient(135deg, #f5f3ff, #eef2ff);
+      color: #4c1d95;
+      border: 1.5px solid #c4b5fd;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip-btn:hover,
+    .chip-btn.selected {
+      background: linear-gradient(135deg, #6d28d9, #4338ca);
+      color: #ffffff;
+      border-color: #4338ca;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(109, 40, 217, 0.25);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1e3a8a, #4338ca);
+      color: #fff;
+      width: 100%;
+      margin-top: 18px;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #fff;
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #ea580c, #d97706);
+      color: #fff;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    /* Game HUD Strip */
+    .hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: linear-gradient(90deg, #1e1b4b, #312e81);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .hud-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .hud-rank {
+      background: #fde047;
+      color: #1e1b4b;
+      font-weight: 800;
+    }
+
+    .hud-streak {
+      background: #fb923c;
+      color: #fff;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #3b82f6, #8b5cf6);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Lifeline & Audio Toolbar */
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topic-tag {
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+      padding: 4px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .paper-tag {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-tool {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      border-radius: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-audio {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+
+    .btn-5050 {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .btn-hint {
+      background: #fce7f3;
+      color: #9d174d;
+      border-color: #f9a8d4;
+    }
+
+    .q-text {
+      font-size: 1.16rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+
+    /* High-visibility highlighted target words */
+    .kw-red {
+      font-weight: 900;
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      color: #dc2626;
+      background: #fef2f2;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid #fecaca;
+    }
+
+    .kw-blue {
+      font-weight: 900;
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      color: #1d4ed8;
+      background: #eff6ff;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .kw-blank {
+      font-weight: 900;
+      color: #7e22ce;
+      background: #faf5ff;
+      border-bottom: 2.5px dashed #7e22ce;
+      padding: 0 7px;
+    }
+
+    /* Hint Drawer (Tamil meaning + extra synonyms/antonyms) */
+    .hint-drawer {
+      margin-bottom: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fdf2f8, #fffbeb);
+      border: 1.5px solid #f472b6;
+      color: #831843;
+      font-size: 0.93rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 11px;
+      background: #f8fafc;
+      font-size: 1.02rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #eef2ff;
+      border-color: var(--indigo);
+      transform: translateX(3px);
+    }
+
+    .option-btn.eliminated {
+      opacity: 0.32;
+      text-decoration: line-through;
+      pointer-events: none;
+    }
+
+    .option-btn.correct {
+      background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 800;
+    }
+
+    .option-btn.wrong {
+      background: linear-gradient(135deg, #fee2e2, #fecaca);
+      border-color: var(--danger);
+      color: #7f1d1d;
+      font-weight: 800;
+    }
+
+    .explanation-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: #fefce8;
+      border-left: 5px solid #eab308;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .q-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .palette-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .palette-dot.active {
+      border: 2.5px solid var(--indigo);
+    }
+
+    .palette-dot.ans-correct {
+      background: #bbf7d0;
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .palette-dot.ans-wrong {
+      background: #fecaca;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    /* Result Screen */
+    .score-banner {
+      text-align: center;
+      padding: 24px 18px;
+      background: linear-gradient(135deg, #ecfdf5, #eff6ff, #fefce8);
+      border: 2.5px solid #10b981;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    .rank-crown {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.3);
+    }
+
+    .score-big {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--success);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 620px) {
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+
+    /* Live Top 10 Leaderboard Card */
+    .leaderboard-card {
+      margin-top: 18px;
+      background: #ffffff;
+      border: 2px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.06);
+    }
+
+    .lb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lb-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .lb-table-wrap {
+      overflow-x: auto;
+    }
+
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .lb-table th {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 8px 10px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .lb-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .lb-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .lb-rank-1 {
+      background: #fef9c3 !important;
+      font-weight: 800;
+    }
+
+    .lb-rank-2 {
+      background: #f1f5f9 !important;
+      font-weight: 700;
+    }
+
+    .lb-rank-3 {
+      background: #ffedd5 !important;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 0.88rem;
+      color: #334155;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <header>
+    <h1 id="portal-title">ENGLISH TEACHERS HUB THENI</h1>
+    <h2 id="portal-subtitle">SSLC ENGLISH 19 QUESTION PAPERS — GAMIFIED TOPIC & PAPER QUIZ</h2>
+    <div class="credit-badge" id="portal-credit">BY T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR</div>
+  </header>
+
+  <div class="container">
+    <!-- STEP 1: STUDENT DETAILS & TOPIC / SET SELECTOR -->
+    <div id="start-screen" class="card">
+      <div class="section-heading">Student Details & Game Mode Setup</div>
+      <p style="font-size: 0.92rem; color: #475569;">
+        Target words are highlighted in <span class="kw-red">bold red</span> or <span class="kw-blue">bold blue</span>. Tap <strong>Hint / Tamil Meaning</strong> during practice to view Tamil meanings and extra synonyms/antonyms!
+      </p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="stu-name">Student Name *</label>
+          <input type="text" id="stu-name" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="stu-class">Class & Section *</label>
+          <input type="text" id="stu-class" value="X - A" placeholder="e.g., X - A" required />
+        </div>
+        <div class="form-group">
+          <label for="stu-school">School Name *</label>
+          <input type="text" id="stu-school" placeholder="e.g., GHSS Erasakkanayakanur" required />
+        </div>
+        <div class="form-group">
+          <label for="quiz-category">Select Topic or Question Paper Set</label>
+          <select id="quiz-category"></select>
+        </div>
+      </div>
+
+      <div class="options-bar">
+        <label><input type="checkbox" id="opt-shuffle" /> Shuffle Questions</label>
+        <label><input type="checkbox" id="opt-sound" checked /> Game Sound Effects</label>
+        <label><input type="checkbox" id="opt-confetti" checked /> Confetti Celebration</label>
+      </div>
+
+      <div class="topic-chips-wrap">
+        <span class="topic-chips-label">Quick Topic-Wise Practice (Tap any topic chip):</span>
+        <div class="chips-grid" id="topic-chips"></div>
+      </div>
+
+      <button class="btn btn-primary" onclick="startQuiz()">Start Interactive Challenge</button>
+
+      <!-- LIVE TOP 10 LEADERBOARD ON HOME SCREEN -->
+      <div class="leaderboard-card" id="home-leaderboard-box">
+        <div class="lb-header">
+          <span class="lb-title">🏆 LIVE TOP 10 STUDENT LEADERBOARD</span>
+          <button type="button" class="btn-tool btn-audio" onclick="loadLeaderboard()">🔄 Refresh</button>
+        </div>
+        <div id="home-lb-content" class="lb-table-wrap">
+          <p style="font-size:0.86rem; color:#64748b;">Connect your Google Apps Script URL in <code>config.js</code> to display live student rankings here.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: QUIZ INTERFACE -->
+    <div id="quiz-screen" class="card hidden">
+      <div class="hud-bar">
+        <span class="hud-pill" id="q-counter">Q 1 / 10</span>
+        <span class="hud-pill" id="live-score">Score: 0</span>
+        <span class="hud-pill hud-streak" id="streak-badge">Streak: 0</span>
+        <span class="hud-pill hud-rank" id="rank-badge">Rank: Learner</span>
+        <span class="hud-pill" id="answered-count">Done: 0/10</span>
+      </div>
+
+      <div class="progress-bar-bg">
+        <div id="progress-fill" class="progress-bar-fill"></div>
+      </div>
+
+      <div class="meta-row">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span id="q-topic" class="topic-tag">TOPIC: SYNONYMS</span>
+          <span id="q-paper" class="paper-tag">SET: PTA-1</span>
+        </div>
+        <div class="tool-group">
+          <button type="button" class="btn-tool btn-audio" onclick="speakCurrentQuestion()">Read Aloud (0.8x)</button>
+          <button type="button" class="btn-tool btn-5050" id="btn-5050" onclick="useFiftyFifty()">50/50 (3 left)</button>
+          <button type="button" class="btn-tool btn-hint" onclick="toggleHint()">Hint / Tamil Meaning</button>
+        </div>
+      </div>
+
+      <div id="hint-drawer" class="hint-drawer"></div>
+      <div id="q-text" class="q-text"></div>
+      <div id="options-container" class="options-list"></div>
+      <div id="explanation-box" class="explanation-box"></div>
+
+      <div class="nav-row">
+        <button class="btn btn-outline" id="prev-btn" onclick="prevQuestion()">Previous</button>
+        <button class="btn btn-secondary" id="next-btn" onclick="nextQuestion()">Next</button>
+        <button class="btn btn-accent hidden" id="finish-btn" onclick="finishQuiz()">Finish & Claim Certificate</button>
+      </div>
+
+      <div class="q-palette" id="q-palette"></div>
+    </div>
+
+    <!-- STEP 3: RESULT & CERTIFICATE SCREEN -->
+    <div id="result-screen" class="card hidden">
+      <div class="score-banner">
+        <div class="rank-crown" id="final-rank-badge">RANK: SSLC CHAMPION</div>
+        <div class="score-big" id="final-score-text">0 / 0</div>
+        <div id="final-percent-text" style="font-weight: 700; margin-top: 4px; font-size: 1.05rem;">Percentage: 0% | Best Streak: 0</div>
+        <div id="student-summary-line" style="font-size: 0.92rem; color: #334155; margin-top: 8px; font-weight: 600;"></div>
+      </div>
+
+      <div class="action-grid">
+        <button class="btn btn-secondary" onclick="downloadCertificatePDF()">Download Designed Merit Certificate (PDF)</button>
+        <button class="btn btn-primary" style="margin-top:0;" onclick="downloadReportPDF()">Download Score Report (PDF)</button>
+        <button class="btn btn-whatsapp" onclick="shareOnWhatsApp()">Share Score on WhatsApp</button>
+        <button class="btn btn-accent" id="retry-wrong-btn" onclick="retryWrongQuestions()">Retry Missed Questions Only</button>
+      </div>
+
+      <div style="margin-top: 15px; text-align: center;">
+        <button class="btn btn-outline" onclick="location.reload()">Practice Another Topic / Set</button>
+      </div>
+
+      <div id="leaderboard-status" style="text-align:center; font-size:0.88rem; font-weight:700; color:#1e3a8a; margin-top:12px;"></div>
+
+      <!-- LIVE TOP 10 LEADERBOARD ON RESULT SCREEN -->
+      <div class="leaderboard-card" id="result-leaderboard-box">
+        <div class="lb-header">
+          <span class="lb-title">🏆 LIVE TOP 10 LEADERBOARD (UPDATED)</span>
+          <button type="button" class="btn-tool btn-audio" onclick="loadLeaderboard()">🔄 Refresh</button>
+        </div>
+        <div id="result-lb-content" class="lb-table-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="portal-footer">
+    Courtesy: T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR | ENGLISH TEACHERS HUB THENI
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    const APP_CONFIG = window.QUIZ_CONFIG || {
+      portalTitle: "ENGLISH TEACHERS HUB THENI",
+      portalSubtitle: "SSLC ENGLISH 19 QUESTION PAPERS — GAMIFIED TOPIC & PAPER QUIZ",
+      authorCredit: "T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR",
+      speechRate: 0.8,
+      speechLang: "en-IN",
+      strictCompletion: true,
+      googleScriptUrl: "",
+      categories: []
+    };
+
+    const QUESTIONS_DATA = window.QUESTION_BANK || [];
+
+    const TOPIC_GROUPS = [
+      {
+        groupName: "Poetry Appreciation & Poetic Devices",
+        items: [
+          { id: "TOPIC:POETRY_APPRECIATION", label: "Poetry Appreciation (2 Marks)" },
+          { id: "TOPIC:POETIC_DEVICES_ALL", label: "All Poetic Devices Combined (Q.35)" },
+          { id: "TOPIC:RHYMING_WORDS", label: "Rhyming Words" },
+          { id: "TOPIC:RHYME_SCHEME", label: "Rhyme Scheme" },
+          { id: "TOPIC:ALLITERATION", label: "Alliterating Words" },
+          { id: "TOPIC:FIGURES_OF_SPEECH", label: "Figures of Speech" }
+        ]
+      },
+      {
+        groupName: "Grammar Items (Topic-Wise Option Menu)",
+        items: [
+          { id: "TOPIC:ACTIVE_PASSIVE", label: "Active & Passive Voice" },
+          { id: "TOPIC:DIRECT_INDIRECT", label: "Direct & Indirect Speech" },
+          { id: "TOPIC:PUNCTUATION", label: "Punctuation" },
+          { id: "TOPIC:SENTENCE_TRANSFORM", label: "Simple, Compound & Complex" },
+          { id: "TOPIC:JUMBLED_WORDS", label: "Rearrange Jumbled Words" },
+          { id: "TOPIC:TENSES", label: "Tenses" },
+          { id: "TOPIC:PREPOSITIONS_ARTICLES", label: "Prepositions & Articles" },
+          { id: "TOPIC:LINKERS", label: "Linkers / Conjunctions" },
+          { id: "TOPIC:PHRASAL_IDIOMS", label: "Phrasal Verbs & Idioms" }
+        ]
+      },
+      {
+        groupName: "Vocabulary & Word Building (Part I)",
+        items: [
+          { id: "TOPIC:SYNONYMS", label: "Synonyms (All)" },
+          { id: "TOPIC:ANTONYMS", label: "Antonyms (All)" },
+          { id: "TOPIC:PLURALS", label: "Singular & Plural" },
+          { id: "TOPIC:AFFIXES", label: "Prefixes & Suffixes" },
+          { id: "TOPIC:ABBREVIATIONS", label: "Abbreviations & Acronyms" },
+          { id: "TOPIC:COMPOUND_WORDS", label: "Compound Words" }
+        ]
+      },
+      {
+        groupName: "Prose Comprehension",
+        items: [
+          { id: "TOPIC:PROSE_2M", label: "Prose Comprehension (2 Marks)" }
+        ]
+      },
+      {
+        groupName: "Road Map, Writing & Comprehension (5M & 8M)",
+        items: [
+          { id: "TOPIC:ROADMAP_2M", label: "Road Map & Directions" },
+          { id: "TOPIC:ADVERTISEMENT_5M", label: "Advertisement Writing (5M)" },
+          { id: "TOPIC:REPORT_NOTICE_5M", label: "Report & Notice Writing (5M)" },
+          { id: "TOPIC:NOTES_SUMMARY_5M", label: "Note-Making & Summary (5M)" },
+          { id: "TOPIC:COMPREHENSION_8M", label: "Reading Comprehension (8M)" }
+        ]
+      }
+    ];
+
+    function filterByTopicId(tCode) {
+      if (tCode === "POETIC_DEVICES_ALL") {
+        return QUESTIONS_DATA.filter(q => ["RHYMING_WORDS", "RHYME_SCHEME", "ALLITERATION", "FIGURES_OF_SPEECH"].includes(q.topic));
+      }
+      if (tCode === "PREPOSITIONS_ARTICLES") {
+        return QUESTIONS_DATA.filter(q => ["PREPOSITIONS", "ARTICLES"].includes(q.topic));
+      }
+      if (tCode === "PHRASAL_IDIOMS") {
+        return QUESTIONS_DATA.filter(q => ["PHRASAL_VERBS", "IDIOMS"].includes(q.topic));
+      }
+      return QUESTIONS_DATA.filter(q => q.topic === tCode);
+    }
+
+    document.getElementById("portal-title").textContent = APP_CONFIG.portalTitle;
+    document.getElementById("portal-subtitle").textContent = APP_CONFIG.portalSubtitle;
+    document.getElementById("portal-credit").textContent = "BY " + APP_CONFIG.authorCredit;
+    document.getElementById("portal-footer").textContent =
+      `Courtesy: ${APP_CONFIG.authorCredit} | ${APP_CONFIG.portalTitle}`;
+
+    const catSelect = document.getElementById("quiz-category");
+
+    const chipsContainer = document.getElementById("topic-chips");
+
+    TOPIC_GROUPS.forEach(grp => {
+      const og = document.createElement("optgroup");
+      og.label = grp.groupName;
+      grp.items.forEach(t => {
+        const tCode = t.id.replace("TOPIC:", "");
+        const cnt = filterByTopicId(tCode).length;
+        if (cnt > 0) {
+          const opt = document.createElement("option");
+          opt.value = t.id;
+          opt.textContent = `${t.label} [${cnt} Qs]`;
+          og.appendChild(opt);
+
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip-btn";
+          chip.dataset.val = t.id;
+          chip.textContent = `${t.label} (${cnt})`;
+          chip.onclick = () => {
+            catSelect.value = t.id;
+            syncChipSelection();
+          };
+          chipsContainer.appendChild(chip);
+        }
+      });
+      catSelect.appendChild(og);
+    });
+
+    const setGroup = document.createElement("optgroup");
+    setGroup.label = "Full Paper Sets & Sections (Sets 01 to 19)";
+    (APP_CONFIG.categories || []).forEach(cat => {
+      const opt = document.createElement("option");
+      opt.value = cat.id;
+      opt.textContent = cat.label;
+      setGroup.appendChild(opt);
+    });
+    catSelect.appendChild(setGroup);
+
+    function syncChipSelection() {
+      const cur = catSelect.value;
+      document.querySelectorAll(".chip-btn").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.val === cur);
+      });
+    }
+    catSelect.addEventListener("change", syncChipSelection);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const saved = JSON.parse(localStorage.getItem("eth_sslc_student") || "{}");
+      if (saved.name) document.getElementById("stu-name").value = saved.name;
+      if (saved.cls) document.getElementById("stu-class").value = saved.cls;
+      if (saved.school) document.getElementById("stu-school").value = saved.school;
+    });
+
+    // Game State
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let eliminatedMap = {}; // idx -> array of hidden option indices
+    let fiftyFiftyLeft = 3;
+    let bestStreak = 0;
+    let studentInfo = { name: "", cls: "", school: "", category: "", categoryLabel: "" };
+
+    function stripHtml(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || "";
+    }
+
+    // Lightweight Web Audio Sound Effects
+    function playTone(isCorrect) {
+      if (!document.getElementById("opt-sound").checked) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (isCorrect) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08); // E5
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.16); // G5
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        } else {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(200, ctx.currentTime);
+          osc.frequency.linearRampToValueAtTime(140, ctx.currentTime + 0.25);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    // Confetti Burst Animation
+    function launchConfetti(count = 55) {
+      if (!document.getElementById("opt-confetti").checked) return;
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#f43f5e", "#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899"];
+      const pieces = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height * 0.4 - 40,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 6,
+        vy: Math.random() * 4 + 2.5,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 75) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    function getRankTitle(percent) {
+      if (percent >= 90) return "SSLC CHAMPION";
+      if (percent >= 75) return "GRAMMAR RANGER";
+      if (percent >= 50) return "WORD EXPLORER";
+      return "RISING LEARNER";
+    }
+
+    function startQuiz(customList = null) {
+      const name = document.getElementById("stu-name").value.trim();
+      const cls = document.getElementById("stu-class").value.trim();
+      const school = document.getElementById("stu-school").value.trim();
+      const category = document.getElementById("quiz-category").value;
+      const categoryLabel = catSelect.options[catSelect.selectedIndex]?.text || category;
+
+      if (!name || !cls || !school) {
+        alert("Please fill in your Name, Class, and School Name to begin.");
+        return;
+      }
+
+      studentInfo = { name, cls, school, category, categoryLabel };
+      localStorage.setItem("eth_sslc_student", JSON.stringify({ name, cls, school }));
+
+      if (customList) {
+        activeQuestions = customList;
+      } else if (category.startsWith("TOPIC:")) {
+        const tCode = category.replace("TOPIC:", "");
+        activeQuestions = filterByTopicId(tCode);
+      } else if (category === "ALL") {
+        activeQuestions = [...QUESTIONS_DATA];
+      } else if (category === "PART1" || category === "PART2") {
+        activeQuestions = QUESTIONS_DATA.filter(q => q.category === category);
+      } else {
+        activeQuestions = QUESTIONS_DATA.filter(q => q.paper === category);
+      }
+
+      if (!customList && document.getElementById("opt-shuffle").checked) {
+        activeQuestions = [...activeQuestions].sort(() => Math.random() - 0.5);
+      }
+
+      if (activeQuestions.length === 0) {
+        alert("No questions found for this selection.");
+        return;
+      }
+
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      eliminatedMap = {};
+      fiftyFiftyLeft = 3;
+      bestStreak = 0;
+      currentIndex = 0;
+
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+
+      buildPalette();
+      renderQuestion();
+    }
+
+    function buildPalette() {
+      const palette = document.getElementById("q-palette");
+      palette.innerHTML = "";
+      activeQuestions.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "palette-dot";
+        dot.textContent = idx + 1;
+        dot.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        palette.appendChild(dot);
+      });
+    }
+
+    function updatePalette() {
+      const dots = document.querySelectorAll(".palette-dot");
+      dots.forEach((dot, idx) => {
+        dot.classList.remove("active", "ans-correct", "ans-wrong");
+        if (idx === currentIndex) dot.classList.add("active");
+        if (userAnswers[idx] !== null) {
+          if (userAnswers[idx] === activeQuestions[idx].answer) {
+            dot.classList.add("ans-correct");
+          } else {
+            dot.classList.add("ans-wrong");
+          }
+        }
+      });
+    }
+
+    function computeStreak() {
+      let streak = 0;
+      for (let i = 0; i < userAnswers.length; i++) {
+        if (userAnswers[i] === null) continue;
+        if (userAnswers[i] === activeQuestions[i].answer) {
+          streak++;
+          if (streak > bestStreak) bestStreak = streak;
+        } else {
+          streak = 0;
+        }
+      }
+      return streak;
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const score = userAnswers.reduce((acc, ans, i) => acc + (ans === activeQuestions[i].answer ? 1 : 0), 0);
+      const streak = computeStreak();
+      const livePct = answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
+
+      document.getElementById("q-counter").textContent = `Q ${currentIndex + 1} / ${total}`;
+      document.getElementById("live-score").textContent = `Score: ${score}`;
+      document.getElementById("streak-badge").textContent = `Streak: ${streak}`;
+      document.getElementById("rank-badge").textContent = `Rank: ${getRankTitle(livePct)}`;
+      document.getElementById("answered-count").textContent = `Done: ${answeredCount}/${total}`;
+      document.getElementById("progress-fill").style.width = `${(answeredCount / total) * 100}%`;
+
+      document.getElementById("q-topic").textContent = `TOPIC: ${q.topic}`;
+      document.getElementById("q-paper").textContent = `SET: ${q.paper}`;
+      document.getElementById("q-text").innerHTML = `${currentIndex + 1}. ${q.question}`;
+
+      const btn5050 = document.getElementById("btn-5050");
+      btn5050.textContent = `50/50 (${fiftyFiftyLeft} left)`;
+      btn5050.disabled = fiftyFiftyLeft <= 0 || userAnswers[currentIndex] !== null || !!eliminatedMap[currentIndex];
+
+      // Reset hint drawer on navigation
+      const hintDrawer = document.getElementById("hint-drawer");
+      hintDrawer.style.display = "none";
+      hintDrawer.innerHTML = `<strong>Clue & Vocabulary Help:</strong> ${q.hint || q.explanation}`;
+
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.innerHTML = "";
+
+      const selected = userAnswers[currentIndex];
+      const eliminated = eliminatedMap[currentIndex] || [];
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        if (eliminated.includes(idx)) {
+          btn.classList.add("eliminated");
+        }
+
+        let statusIcon = "";
+        if (selected !== null) {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+            statusIcon = "Correct";
+          } else if (idx === selected) {
+            btn.classList.add("wrong");
+            statusIcon = "Wrong";
+          }
+        }
+
+        btn.innerHTML = `<span><strong>(${letters[idx]})</strong> ${optText}</span><span>${statusIcon}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optionsContainer.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanation-box");
+      if (selected !== null) {
+        expBox.style.display = "block";
+        const tamilLine = q.tamilMeaning ? `<br/><strong>Tamil Meaning:</strong> ${q.tamilMeaning}` : "";
+        expBox.innerHTML = `<strong>Answer Key Note:</strong> ${q.explanation}${tamilLine}`;
+      } else {
+        expBox.style.display = "none";
+      }
+
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      const nextBtn = document.getElementById("next-btn");
+      const finishBtn = document.getElementById("finish-btn");
+
+      if (currentIndex === total - 1) {
+        nextBtn.classList.add("hidden");
+        finishBtn.classList.remove("hidden");
+      } else {
+        nextBtn.classList.remove("hidden");
+        finishBtn.classList.add("hidden");
+      }
+
+      updatePalette();
+    }
+
+    function selectOption(optionIdx) {
+      if (userAnswers[currentIndex] !== null) return;
+      userAnswers[currentIndex] = optionIdx;
+      const isCorrect = optionIdx === activeQuestions[currentIndex].answer;
+      playTone(isCorrect);
+      if (isCorrect) {
+        launchConfetti(48);
+      }
+      renderQuestion();
+    }
+
+    function useFiftyFifty() {
+      if (fiftyFiftyLeft <= 0 || userAnswers[currentIndex] !== null || eliminatedMap[currentIndex]) return;
+      const correctIdx = activeQuestions[currentIndex].answer;
+      const wrongIndices = [0, 1, 2, 3].filter(i => i !== correctIdx);
+      wrongIndices.sort(() => Math.random() - 0.5);
+      eliminatedMap[currentIndex] = wrongIndices.slice(0, 2);
+      fiftyFiftyLeft--;
+      renderQuestion();
+    }
+
+    function toggleHint() {
+      const hintDrawer = document.getElementById("hint-drawer");
+      hintDrawer.style.display = hintDrawer.style.display === "block" ? "none" : "block";
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function speakCurrentQuestion() {
+      if (!("speechSynthesis" in window)) {
+        alert("Text-to-speech is not supported in this browser.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const q = activeQuestions[currentIndex];
+      const cleanQ = stripHtml(q.question);
+      const textToRead = `${cleanQ}. Options are: A, ${q.options[0]}. B, ${q.options[1]}. C, ${q.options[2]}. D, ${q.options[3]}.`;
+      const utterance = new SpeechSynthesisUtterance(textToRead);
+      utterance.lang = APP_CONFIG.speechLang || "en-IN";
+      utterance.rate = APP_CONFIG.speechRate || 0.8;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function finishQuiz() {
+      if (APP_CONFIG.strictCompletion) {
+        const unansweredIndex = userAnswers.findIndex(a => a === null);
+        if (unansweredIndex !== -1) {
+          alert(`Please complete all questions before submitting! Question ${unansweredIndex + 1} is still unanswered.`);
+          currentIndex = unansweredIndex;
+          renderQuestion();
+          return;
+        }
+      }
+
+      window.speechSynthesis.cancel();
+      const total = activeQuestions.length;
+      const score = userAnswers.reduce((acc, ans, i) => acc + (ans === activeQuestions[i].answer ? 1 : 0), 0);
+      const percent = Math.round((score / total) * 100);
+      const rank = getRankTitle(percent);
+
+      launchConfetti(90);
+
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+
+      document.getElementById("final-rank-badge").textContent = `RANK EARNED: ${rank}`;
+      document.getElementById("final-score-text").textContent = `${score} / ${total}`;
+      document.getElementById("final-percent-text").textContent = `Percentage: ${percent}% | Best Streak: ${bestStreak}`;
+      document.getElementById("student-summary-line").textContent =
+        `${studentInfo.name} (${studentInfo.cls}) — ${studentInfo.school}`;
+
+      const wrongCount = total - score;
+      const retryBtn = document.getElementById("retry-wrong-btn");
+      if (wrongCount > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `Retry Missed Questions Only (${wrongCount})`;
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      submitToLeaderboard(score, total, percent);
+    }
+
+    function retryWrongQuestions() {
+      const missed = activeQuestions.filter((q, idx) => userAnswers[idx] !== q.answer);
+      if (missed.length === 0) return;
+      startQuiz(missed);
+    }
+
+    function shareOnWhatsApp() {
+      const total = activeQuestions.length;
+      const score = userAnswers.reduce((acc, ans, i) => acc + (ans === activeQuestions[i].answer ? 1 : 0), 0);
+      const percent = Math.round((score / total) * 100);
+      const rank = getRankTitle(percent);
+      const pageUrl = window.location.href;
+
+      const msg =
+        `*ENGLISH TEACHERS HUB THENI*
+` +
+        `*SSLC ENGLISH INTERACTIVE QUIZ SCORECARD*
+` +
+        `----------------------------
+` +
+        `Student: *${studentInfo.name}* (${studentInfo.cls})
+` +
+        `School: *${studentInfo.school}*
+` +
+        `Practice Mode: *${studentInfo.categoryLabel}*
+` +
+        `Score: *${score} / ${total} (${percent}%)*
+` +
+        `Rank: *${rank}* | Best Streak: *${bestStreak}*
+` +
+        `----------------------------
+` +
+        `Courtesy: T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR
+` +
+        `Practice here: ${pageUrl}`;
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    function buildQuestionBreakdown() {
+      return activeQuestions.map((q, idx) => {
+        const ans = userAnswers[idx];
+        const ok = ans === q.answer;
+        const letters = ["A", "B", "C", "D"];
+        const chosen = ans !== null ? letters[ans] : "-";
+        return `Q${idx + 1}(${q.paper}):${ok ? "OK" : "X[" + chosen + "/" + letters[q.answer] + "]"}`;
+      }).join(", ");
+    }
+
+    function submitToLeaderboard(score, total, percent) {
+      // Also save locally so offline Top-10 always works even before Apps Script is linked
+      const localList = JSON.parse(localStorage.getItem("eth_local_leaderboard") || "[]");
+      localList.push({
+        name: studentInfo.name,
+        classSection: studentInfo.cls,
+        school: studentInfo.school,
+        mode: studentInfo.categoryLabel,
+        score: score,
+        total: total,
+        percentage: percent,
+        streak: bestStreak,
+        rankTitle: getRankTitle(percent)
+      });
+      localList.sort((a, b) => b.percentage - a.percentage || b.score - a.score || b.streak - a.streak);
+      localStorage.setItem("eth_local_leaderboard", JSON.stringify(localList.slice(0, 10)));
+
+      if (!APP_CONFIG.googleScriptUrl) {
+        renderLeaderboardTables(localList.slice(0, 10), "Showing Device Top 10 (Add Google Apps Script URL in config.js for All-Students Live Sheet Sync)");
+        return;
+      }
+
+      const statusEl = document.getElementById("leaderboard-status");
+      statusEl.textContent = "⏳ Saving detailed score to Teacher's Google Sheet & updating Leaderboard...";
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        date: new Date().toLocaleDateString("en-IN"),
+        name: studentInfo.name,
+        classSection: studentInfo.cls,
+        school: studentInfo.school,
+        category: studentInfo.categoryLabel,
+        score: score,
+        total: total,
+        percentage: percent,
+        bestStreak: bestStreak,
+        rankEarned: getRankTitle(percent),
+        questionSummary: buildQuestionBreakdown()
+      };
+
+      fetch(APP_CONFIG.googleScriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+        .then(() => {
+          statusEl.textContent = "✅ Score & detailed breakdown recorded in Google Sheet!";
+          setTimeout(loadLeaderboard, 1200);
+        })
+        .catch(() => {
+          statusEl.textContent = "⚠️ Offline mode: Score saved locally. Download PDF or share on WhatsApp.";
+          renderLeaderboardTables(localList.slice(0, 10), "Offline Device Top 10");
+        });
+    }
+
+    function loadLeaderboard() {
+      const localList = JSON.parse(localStorage.getItem("eth_local_leaderboard") || "[]");
+      if (!APP_CONFIG.googleScriptUrl) {
+        if (localList.length > 0) {
+          renderLeaderboardTables(localList, "Device Top 10 (Paste Google Apps Script URL in config.js for Live Class Leaderboard)");
+        }
+        return;
+      }
+
+      const homeBox = document.getElementById("home-lb-content");
+      const resBox = document.getElementById("result-lb-content");
+      if (homeBox) homeBox.innerHTML = "<p style='font-size:0.85rem;color:#475569;'>Loading live Top 10 leaderboard...</p>";
+      if (resBox) resBox.innerHTML = "<p style='font-size:0.85rem;color:#475569;'>Loading live Top 10 leaderboard...</p>";
+
+      fetch(APP_CONFIG.googleScriptUrl)
+        .then(r => r.json())
+        .then(data => {
+          if (Array.isArray(data) && data.length > 0) {
+            renderLeaderboardTables(data, "Live Class Leaderboard (Synced with Google Sheet)");
+          } else {
+            renderLeaderboardTables(localList, "No entries in Google Sheet yet — be the first to complete a quiz!");
+          }
+        })
+        .catch(() => {
+          renderLeaderboardTables(localList, "Showing Cached Top 10");
+        });
+    }
+
+    function renderLeaderboardTables(rows, captionText) {
+      let tableHtml = `<div style="font-size:0.8rem;color:#475569;margin-bottom:6px;">${captionText}</div>`;
+      if (!rows || rows.length === 0) {
+        tableHtml += `<p style="font-size:0.86rem;color:#64748b;">No quiz attempts recorded yet.</p>`;
+      } else {
+        tableHtml += `
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Student Name</th>
+                <th>Class</th>
+                <th>School</th>
+                <th>Set / Topic</th>
+                <th>Score</th>
+                <th>%</th>
+                <th>Rank</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+        rows.slice(0, 10).forEach((r, idx) => {
+          const rowCls = idx === 0 ? "lb-rank-1" : idx === 1 ? "lb-rank-2" : idx === 2 ? "lb-rank-3" : "";
+          const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : `${idx + 1}`;
+          tableHtml += `
+            <tr class="${rowCls}">
+              <td>${medal}</td>
+              <td>${r.name || "-"}</td>
+              <td>${r.classSection || "-"}</td>
+              <td>${r.school || "-"}</td>
+              <td>${r.mode || r.category || "-"}</td>
+              <td>${r.score}/${r.total}</td>
+              <td><strong>${r.percentage}%</strong></td>
+              <td>${r.rankTitle || r.rankEarned || "-"}</td>
+            </tr>
+          `;
+        });
+        tableHtml += `</tbody></table>`;
+      }
+      const homeBox = document.getElementById("home-lb-content");
+      const resBox = document.getElementById("result-lb-content");
+      if (homeBox) homeBox.innerHTML = tableHtml;
+      if (resBox) resBox.innerHTML = tableHtml;
+    }
+
+    window.addEventListener("DOMContentLoaded", loadLeaderboard);
+
+    /* =========================================================================
+       PLAIN-WHITE SCORE REPORT PDF
+       ========================================================================= */
+    function downloadReportPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF("p", "mm", "a4");
+
+      const total = activeQuestions.length;
+      const score = userAnswers.reduce((acc, ans, i) => acc + (ans === activeQuestions[i].answer ? 1 : 0), 0);
+      const percent = Math.round((score / total) * 100);
+
+      doc.setDrawColor(0);
+      doc.setLineWidth(0.5);
+      doc.rect(10, 10, 190, 277);
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      doc.text(APP_CONFIG.portalTitle, 105, 20, { align: "center" });
+
+      doc.setFontSize(11);
+      doc.text("SSLC ENGLISH PRACTICE - PERFORMANCE REPORT", 105, 27, { align: "center" });
+
+      doc.setFontSize(9);
+      doc.setFont("helvetica", "normal");
+      doc.text(`Prepared by: ${APP_CONFIG.authorCredit}`, 105, 33, { align: "center" });
+
+      doc.line(15, 37, 195, 37);
+
+      doc.setFontSize(10);
+      doc.text(`Student Name : ${studentInfo.name}`, 16, 44);
+      doc.text(`Class / Sec  : ${studentInfo.cls}`, 130, 44);
+      doc.text(`School Name  : ${studentInfo.school}`, 16, 50);
+      doc.text(`Score        : ${score} / ${total} (${percent}%)`, 130, 50);
+
+      doc.line(15, 54, 195, 54);
+
+      let y = 62;
+      doc.setFontSize(9);
+
+      activeQuestions.forEach((q, idx) => {
+        const isCorrect = userAnswers[idx] === q.answer;
+        const userOpt = userAnswers[idx] !== null ? q.options[userAnswers[idx]] : "Not Answered";
+        const corrOpt = q.options[q.answer];
+        const cleanQ = stripHtml(q.question);
+
+        const qLines = doc.splitTextToSize(`${idx + 1}. [${q.topic}] ${cleanQ}`, 175);
+        if (y + qLines.length * 4.5 + 12 > 280) {
+          doc.addPage();
+          doc.rect(10, 10, 190, 277);
+          y = 20;
+        }
+
+        doc.setFont("helvetica", "bold");
+        doc.text(qLines, 16, y);
+        y += qLines.length * 4.5;
+
+        doc.setFont("helvetica", "normal");
+        doc.text(`Your Answer: ${userOpt} [${isCorrect ? "CORRECT" : "WRONG"}]`, 20, y);
+        y += 4.5;
+
+        if (!isCorrect) {
+          doc.setFont("helvetica", "bold");
+          doc.text(`Correct Answer: ${corrOpt}`, 20, y);
+          y += 4.5;
+        }
+        y += 2;
+      });
+
+      doc.save(`${studentInfo.name.replace(/\s+/g, "_")}_SSLC_English_Report.pdf`);
+    }
+
+    /* =========================================================================
+       IMPROVED ORNATE ROYAL-BLUE & GOLD LANDSCAPE CERTIFICATE PDF
+       ========================================================================= */
+    function downloadCertificatePDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF("l", "mm", "a4"); // 297mm x 210mm
+
+      const total = activeQuestions.length;
+      const score = userAnswers.reduce((acc, ans, i) => acc + (ans === activeQuestions[i].answer ? 1 : 0), 0);
+      const percent = Math.round((score / total) * 100);
+      const rank = getRankTitle(percent);
+      const dateStr = new Date().toLocaleDateString("en-IN");
+
+      // Outer Royal Navy Frame + Inner Gold Filigree Frame
+      doc.setDrawColor(30, 58, 138);
+      doc.setLineWidth(2.4);
+      doc.rect(10, 10, 277, 190);
+
+      doc.setDrawColor(217, 119, 6);
+      doc.setLineWidth(0.9);
+      doc.rect(14, 14, 269, 182);
+
+      // Decorative Gold Corner Accents
+      doc.setFillColor(217, 119, 6);
+      doc.triangle(10, 10, 28, 10, 10, 28, "F");
+      doc.triangle(287, 10, 269, 10, 287, 28, "F");
+      doc.triangle(10, 200, 28, 200, 10, 182, "F");
+      doc.triangle(287, 200, 269, 200, 287, 182, "F");
+
+      // Top Header Ribbon
+      doc.setFillColor(30, 58, 138);
+      doc.roundedRect(48, 20, 201, 14, 3, 3, "F");
+      doc.setTextColor(253, 224, 71);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      doc.text(APP_CONFIG.portalTitle, 148.5, 29.5, { align: "center" });
+
+      // Certificate Title
+      doc.setTextColor(180, 83, 9);
+      doc.setFont("times", "bold");
+      doc.setFontSize(24);
+      doc.text("CERTIFICATE OF EXCELLENCE", 148.5, 48, { align: "center" });
+
+      doc.setDrawColor(217, 119, 6);
+      doc.setLineWidth(0.6);
+      doc.line(85, 52, 212, 52);
+
+      // Body Text
+      doc.setTextColor(30, 41, 59);
+      doc.setFont("times", "italic");
+      doc.setFontSize(14);
+      doc.text("This prestigious certificate is proudly awarded to", 148.5, 65, { align: "center" });
+
+      // Student Name
+      doc.setTextColor(30, 58, 138);
+      doc.setFont("times", "bold");
+      doc.setFontSize(23);
+      doc.text(`${studentInfo.name} (${studentInfo.cls})`, 148.5, 79, { align: "center" });
+
+      // Underline under Student Name
+      doc.setDrawColor(30, 58, 138);
+      doc.setLineWidth(0.5);
+      doc.line(75, 82, 222, 82);
+
+      // School Name
+      doc.setTextColor(15, 118, 110);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.text(studentInfo.school.toUpperCase(), 148.5, 92, { align: "center" });
+
+      // Achievement Details
+      doc.setTextColor(30, 41, 59);
+      doc.setFont("times", "normal");
+      doc.setFontSize(13.5);
+      doc.text(
+        `for successfully completing the SSLC English Question Bank Interactive Practice`,
+        148.5,
+        105,
+        { align: "center" }
+      );
+      doc.text(
+        `[${studentInfo.categoryLabel}]`,
+        148.5,
+        113,
+        { align: "center" }
+      );
+
+      // Score & Rank Highlight Pill
+      doc.setFillColor(254, 243, 199);
+      doc.setDrawColor(217, 119, 6);
+      doc.setLineWidth(0.7);
+      doc.roundedRect(68, 120, 161, 14, 4, 4, "FD");
+      doc.setTextColor(146, 64, 14);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.text(
+        `SCORE: ${score} / ${total} (${percent}%)   |   RANK: ${rank}   |   STREAK: ${bestStreak}`,
+        148.5,
+        129,
+        { align: "center" }
+      );
+
+      // Gold Seal Emblem (Left-Center)
+      doc.setFillColor(217, 119, 6);
+      doc.circle(62, 163, 14, "F");
+      doc.setFillColor(254, 243, 199);
+      doc.circle(62, 163, 11, "F");
+      doc.setTextColor(146, 64, 14);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8);
+      doc.text("VERIFIED", 62, 161.5, { align: "center" });
+      doc.text("SSLC HUB", 62, 166, { align: "center" });
+
+      // Date (Center)
+      doc.setTextColor(30, 41, 59);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(11);
+      doc.text(`Issued Date: ${dateStr}`, 148.5, 166, { align: "center" });
+
+      // Signature Block (Right)
+      doc.setDrawColor(30, 58, 138);
+      doc.setLineWidth(0.5);
+      doc.line(195, 156, 272, 156);
+      doc.setTextColor(30, 58, 138);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.text("T.S.RAMACHANDRAN, ELT", 233.5, 162, { align: "center" });
+      doc.setTextColor(51, 65, 85);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      doc.text("GHSS ERASAKKANAYAKANUR", 233.5, 167.5, { align: "center" });
+
+      doc.save(`${studentInfo.name.replace(/\s+/g, "_")}_SSLC_Merit_Certificate.pdf`);
+    }
+  </script>
+</body>
+</html>
